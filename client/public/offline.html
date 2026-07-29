@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ea580c" />
+    <title>Offline — Recipes</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: #fafafa;
+        color: #1a1a1a;
+        padding: 2rem;
+        text-align: center;
+      }
+      .container { max-width: 400px; }
+      h1 { font-size: 1.5rem; margin-bottom: 0.75rem; color: #ea580c; }
+      p { color: #666; line-height: 1.6; margin-bottom: 1.5rem; }
+      a {
+        display: inline-block;
+        padding: 0.625rem 1.25rem;
+        background: #ea580c;
+        color: white;
+        text-decoration: none;
+        border-radius: 0.375rem;
+        font-weight: 500;
+      }
+      a:hover { background: #c2410c; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>You're offline</h1>
+      <p>
+        This page isn't available without a connection. Your saved favorites are still
+        accessible — head to the Favorites page when you're back in the app.
+      </p>
+      <a href="/favorites">View Favorites</a>
+    </div>
+  </body>
+</html>
