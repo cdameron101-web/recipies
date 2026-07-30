@@ -1,419 +1,247 @@
 import { site } from "./site";
 
 /**
- * Interview-ready case study content keyed by GitHub repo slug.
- * Merged with live GitHub metadata at build time.
+ * Case study content keyed by GitHub repo slug.
  */
 export const caseStudies = {
-  "lua_practice": {
-    title: "Mystic Moon Potion Shop",
-    subtitle: "Inventory logic meets narrative game design in Lua",
-    tagline: "A fantasy shop simulator proving clean state management in scripting languages.",
-    goal: "Build a fully playable potion shop experience in Lua that handles inventory, pricing, customer transactions, and shop state — demonstrating that scripting languages can power structured, maintainable application logic.",
+  recipies: {
+    title: "Recipes PWA",
+    subtitle: "Full-stack recipe app with offline favorites",
+    tagline:
+      "A production-ready Progressive Web App for browsing meals, saving favorites offline, and proxying API calls through a secure Express backend.",
+    goal: "Build an installable recipe browser that works online and offline — hiding API keys on the server, caching intelligently, and delivering a polished UX with dark mode and accessibility built in.",
     approach:
-      "I modeled the shop as a small state machine: inventory tables, transaction records, and validation rules kept separate from UI flow. Every purchase runs through a single entry point so edge cases (empty stock, invalid items) are handled once, not scattered across the codebase.",
+      "Split the stack cleanly: React + Vite client, Express proxy server, IndexedDB for offline favorites, and a service worker with explicit cache strategies per resource type.",
     process: [
-      "Defined core data structures for potions, prices, and stock levels",
-      "Built transaction validation before any state mutation",
-      "Wired customer interaction loops with clear input/output boundaries",
-      "Refactored repeated logic into reusable functions for readability",
-      "Tested edge cases: zero inventory, invalid selections, repeat purchases",
+      "Designed REST proxy routes for TheMealDB search, categories, and meal details",
+      "Built React UI with TanStack Query, shadcn/ui, and responsive recipe cards",
+      "Implemented IndexedDB favorites with offline read/write support",
+      "Authored service worker with precache, stale-while-revalidate, and network-first policies",
+      "Added PWA manifest, theme toggle, and accessibility landmarks throughout",
     ],
     solution:
-      "A working Mystic Moon Potion Shop where users browse inventory, purchase potions, and see stock update in real time. The architecture mirrors how I'd structure a backend service — explicit state, predictable flows, minimal surprises.",
+      "A complete recipes platform — search, detail views, favorites that persist offline, and one-click install as a PWA. API keys never touch the client bundle.",
     outcome:
-      "Showcased on GitHub as a complete Lua project with readable structure interviewers can walk through in under five minutes. Demonstrates scripting discipline, not just tutorial completion.",
+      "Demonstrates full-stack ownership: front-end craft, backend security, database design, and DevOps-ready project structure — the kind of end-to-end project interviewers ask for.",
     directorsNote:
-      "I chose table-driven state over global variables early. In interviews I can point to one file and explain every decision — that's the bar I hold myself to.",
-    technologies: ["Lua", "State Management", "CLI Logic", "Data Structures", "Git"],
+      "Every API call goes through the proxy. If the key leaks to the client, the architecture failed — I treated that as a hard requirement from day one.",
+    technologies: [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Express",
+      "IndexedDB",
+      "PWA",
+      "Tailwind CSS",
+    ],
     liveUrl: null,
     screenshots: [
-      {
-        caption: "Shop inventory architecture",
-        overlay: "Inventory · State",
-        variant: "lua",
-      },
-      {
-        caption: "Transaction flow design",
-        overlay: "Buy · Sell · Validate",
-        variant: "lua",
-      },
-      {
-        caption: "Potion catalog structure",
-        overlay: "Mystic Moon",
-        variant: "lua",
-      },
+      { caption: "Recipe search & browse", overlay: "Search · Browse", variant: "javascript" },
+      { caption: "Offline favorites", overlay: "Offline · PWA", variant: "ai" },
+      { caption: "Express API proxy", overlay: "Secure · API", variant: "default" },
+    ],
+  },
+
+  lua_practice: {
+    title: "Mystic Moon Potion Shop",
+    subtitle: "Lua game logic with structured state management",
+    tagline:
+      "A fantasy shop simulator proving clean inventory, pricing, and transaction logic in Lua.",
+    goal: "Build a playable potion shop with inventory management, customer transactions, and validation — demonstrating maintainable scripting patterns.",
+    approach:
+      "Modeled the shop as a state machine: inventory tables, transaction records, and validation rules kept separate from the interaction loop.",
+    process: [
+      "Defined data structures for potions, prices, and stock",
+      "Built a single transaction entry point with validation",
+      "Wired customer interaction loops with clear I/O boundaries",
+      "Refactored repeated logic into reusable functions",
+      "Tested edge cases: empty stock, invalid items, repeat purchases",
+    ],
+    solution:
+      "A working Mystic Moon Potion Shop with real-time inventory updates and predictable, readable control flow.",
+    outcome:
+      "Shows scripting discipline and state management thinking — walk-through ready for technical interviews.",
+    directorsNote:
+      "Table-driven state over globals. One file, every decision explained — that's the standard I hold myself to.",
+    technologies: ["Lua", "State Management", "CLI Logic", "Data Structures"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Inventory architecture", overlay: "Inventory · State", variant: "lua" },
+      { caption: "Transaction flow", overlay: "Buy · Validate", variant: "lua" },
     ],
   },
 
   "Kelvin-Weather-JavaScript": {
     title: "Kelvin Weather Converter",
-    subtitle: "API-driven weather UI with precise unit conversion",
-    tagline: "From raw Kelvin readings to human-readable forecasts — full-stack thinking in the browser.",
-    goal: "Create an interactive weather application that fetches live data, converts Kelvin to Fahrenheit/Celsius accurately, and presents results in a clean, responsive interface — proving front-end engineering fundamentals under real API constraints.",
+    subtitle: "JavaScript API integration with unit conversion",
+    tagline:
+      "Live weather data with accurate Kelvin-to-Fahrenheit/Celsius conversion and resilient UX.",
+    goal: "Create an interactive weather app that fetches live data, converts units correctly, and handles API failures gracefully.",
     approach:
-      "I separated concerns: API fetch layer, conversion utilities, and DOM rendering each live in their own scope. Conversion formulas are pure functions with unit tests in mind, so the UI never owns business logic.",
+      "Separated fetch layer, pure conversion functions, and DOM rendering — business logic never lives in event handlers.",
     process: [
-      "Integrated weather API endpoints with error handling for failed requests",
-      "Implemented Kelvin → °F / °C conversion as tested pure functions",
-      "Built responsive UI with loading, empty, and error states",
-      "Handled async flow with clear user feedback during fetches",
-      "Validated edge cases: invalid city, network timeout, malformed responses",
+      "Integrated weather API with error handling",
+      "Implemented Kelvin conversion as pure functions",
+      "Built loading, empty, and error UI states",
+      "Handled async flow with clear user feedback",
+      "Validated network timeouts and malformed responses",
     ],
     solution:
-      "A working weather app that pulls live data, converts temperatures correctly, and degrades gracefully when the API fails. Users always know what's happening — no silent failures.",
+      "A weather app that converts accurately and degrades gracefully when the API fails.",
     outcome:
-      "Demonstrates JavaScript async patterns, API integration, and UX polish — the trio every full-stack interview panel asks about.",
+      "Demonstrates JavaScript async patterns, API integration, and front-end polish.",
     directorsNote:
-      "Pure conversion functions were non-negotiable. Mixing math into DOM event handlers is how bugs hide; I kept them apart so the code tells a clear story in a code review.",
-    technologies: ["JavaScript", "REST APIs", "Async/Await", "DOM", "HTML/CSS", "Git"],
+      "Pure functions for math, DOM for display. Mixing them is how bugs hide.",
+    technologies: ["JavaScript", "REST APIs", "Async/Await", "HTML/CSS"],
     liveUrl: null,
     screenshots: [
-      {
-        caption: "Live weather dashboard",
-        overlay: "Live Data",
-        variant: "javascript",
-      },
-      {
-        caption: "Kelvin conversion layer",
-        overlay: "K → °F → °C",
-        variant: "javascript",
-      },
-      {
-        caption: "Error & loading states",
-        overlay: "Resilient UX",
-        variant: "javascript",
-      },
+      { caption: "Weather dashboard", overlay: "Live Data", variant: "javascript" },
+      { caption: "Unit conversion", overlay: "K → °F → °C", variant: "javascript" },
     ],
   },
 
-  "codefinity-subqueries-in-sql": {
-    title: "Nested Queries, Real Results",
-    subtitle: "Subqueries that scale from practice to production patterns",
-    tagline: "When a single SELECT isn't enough — composing SQL that interviewers respect.",
-    goal: "Master correlated and nested subqueries to solve multi-step data problems — filtering, aggregating, and joining results from inner queries without sacrificing readability.",
+  "Chris-Repository": {
+    title: "AI & Data Analysis Workspace",
+    subtitle: "Jupyter notebooks for exploratory ML workflows",
+    tagline:
+      "A curated repository of notebook-driven experiments spanning data analysis and AI prototyping.",
+    goal: "Organize reproducible notebook workflows for data exploration, model prototyping, and analysis — the kind of work that feeds production AI pipelines.",
     approach:
-      "I worked inside-out: solve the inner question first, validate its output, then wrap it in the outer query. Each subquery got a comment explaining the business question it answers.",
+      "One notebook per question, clear markdown narrative, and outputs checked in where they tell the story without bloating the repo.",
     process: [
-      "Practiced scalar subqueries in SELECT and WHERE clauses",
-      "Built correlated subqueries tied to outer row context",
-      "Used IN / EXISTS patterns for set membership checks",
-      "Compared subquery vs JOIN approaches for the same problem",
-      "Documented trade-offs: readability vs performance",
+      "Structured notebooks around specific analysis questions",
+      "Documented data sources and assumptions in markdown cells",
+      "Iterated on visualizations and model baselines",
+      "Kept experiments isolated for easy review and comparison",
+      "Version-controlled alongside project README for context",
     ],
     solution:
-      "A complete subquery exercise set showing nested SQL for filtering top performers, running totals, and cross-table comparisons — patterns directly transferable to analytics and backend roles.",
+      "A living workspace of AI and data analysis experiments interviewers can browse for process and thinking.",
     outcome:
-      "Positions me as a database engineer who thinks in sets, not lines — exactly what data-heavy interviews test for.",
+      "Positions me as someone who works in notebooks deliberately — not as a substitute for production code, but as a rigor step before it.",
     directorsNote:
-      "I always ask: can a JOIN do this cleaner? If yes, I note both versions. Showing you know when not to subquery is as important as knowing how.",
-    technologies: ["SQL", "Subqueries", "Correlated Queries", "PostgreSQL", "Query Design"],
+      "Notebooks are for exploration. When something works, it gets refactored into modules — the notebook is the lab, not the factory.",
+    technologies: ["Jupyter", "Python", "Data Analysis", "Machine Learning"],
     liveUrl: null,
     screenshots: [
-      {
-        caption: "Nested query structure",
-        overlay: "SELECT · FROM · WHERE",
-        variant: "sql",
-      },
-      {
-        caption: "Correlated subquery flow",
-        overlay: "Inner → Outer",
-        variant: "default",
-      },
+      { caption: "Notebook experiments", overlay: "Explore · Model", variant: "ai" },
+      { caption: "Data workflows", overlay: "Analyze · Visualize", variant: "python" },
     ],
   },
 
-  "codefinity-sql-optimization-and-query-features": {
-    title: "SQL at Speed",
-    subtitle: "Optimization techniques and advanced query features",
-    tagline: "Fast queries aren't luck — they're decisions you can explain.",
-    goal: "Learn and apply SQL optimization strategies — indexes, execution plans, and advanced features — to write queries that perform under load, not just on sample data.",
+  heath_census: {
+    title: "Health Census Analytics",
+    subtitle: "Database-driven population health insights",
+    tagline:
+      "SQL and data engineering applied to census-style health datasets for actionable reporting.",
+    goal: "Query, aggregate, and interpret health census data to surface patterns useful for stakeholders — proving database engineering on real-world structured data.",
     approach:
-      "Every query started with correctness, then I profiled and iterated. I treated each optimization as a hypothesis: change one thing, measure, document.",
+      "Started with schema understanding, wrote exploratory queries, then built aggregation layers that answer specific business questions.",
     process: [
-      "Analyzed query execution patterns and bottlenecks",
-      "Applied indexing strategies for common filter columns",
-      "Used EXPLAIN-style reasoning for join order decisions",
-      "Explored window functions and CTEs for complex analytics",
-      "Benchmarked before/after for meaningful comparisons",
+      "Mapped census table relationships and key dimensions",
+      "Wrote exploratory SELECT queries to validate data quality",
+      "Built GROUP BY rollups for demographic breakdowns",
+      "Documented assumptions and NULL handling explicitly",
+      "Validated totals against known sample benchmarks",
     ],
     solution:
-      "Optimized query exercises demonstrating measurable improvements — the kind of work that saves production databases from 3 AM pages.",
+      "A health census analysis project demonstrating SQL fluency on structured public-health-style datasets.",
     outcome:
-      "Proof I think about database performance proactively, not reactively — a differentiator for AI + data engineering roles.",
+      "Direct evidence of database engineering skills for analytics, BI, and data-heavy AI roles.",
     directorsNote:
-      "Premature optimization is real, but so is shipping a full table scan to production. I optimize when the access pattern is clear — and I can defend that call.",
-    technologies: ["SQL", "Query Optimization", "Indexes", "CTEs", "Window Functions", "PostgreSQL"],
+      "I always verify row counts before and after an aggregation. Census data punishes silent assumptions.",
+    technologies: ["SQL", "Database Engineering", "Analytics", "Data Quality"],
     liveUrl: null,
     screenshots: [
-      {
-        caption: "Query performance analysis",
-        overlay: "EXPLAIN · Profile",
-        variant: "default",
-      },
-      {
-        caption: "Optimized execution path",
-        overlay: "Index · Scan",
-        variant: "sql",
-      },
+      { caption: "Census schema", overlay: "Tables · Keys", variant: "sql" },
+      { caption: "Aggregation rollups", overlay: "GROUP · SUM", variant: "sql" },
     ],
   },
 
-  "codefinity-numpy-basics": {
-    title: "NumPy Foundations for AI Pipelines",
-    subtitle: "Vectorized computing from arrays to real data prep",
-    tagline: "The numerical backbone every AI developer needs — not optional.",
-    goal: "Build fluency in NumPy array operations, broadcasting, and vectorized math — the foundation for every ML preprocessing step and data transformation pipeline.",
+  "github-final-project": {
+    title: "GitHub Mastery Capstone",
+    subtitle: "Professional open-source workflow end to end",
+    tagline:
+      "A final project demonstrating branching, collaboration, issues, and clean commit history on GitHub.",
+    goal: "Prove professional GitHub fluency — branching strategy, meaningful commits, README documentation, and project structure that other developers can clone and run.",
     approach:
-      "I replaced loop-based logic with vectorized equivalents one function at a time, measuring readability and speed. Arrays were shaped explicitly before operations to catch dimension bugs early.",
+      "Treated the repo like a team project: feature branches, descriptive commits, and documentation written for the next developer, not just the grader.",
     process: [
-      "Created and reshaped multidimensional arrays",
-      "Applied broadcasting rules for efficient operations",
-      "Used ufuncs for element-wise and aggregate computations",
-      "Sliced and indexed arrays for data extraction patterns",
-      "Connected NumPy output to downstream Python workflows",
+      "Initialized repo with clear README and project structure",
+      "Used feature branches for incremental work",
+      "Wrote descriptive commit messages tied to logical units of work",
+      "Documented setup steps and environment requirements",
+      "Reviewed history for clarity before marking complete",
     ],
     solution:
-      "Completed NumPy exercises covering the 80% of array operations used daily in AI/data engineering — from normalization to batch feature transforms.",
+      "A polished GitHub capstone repo that reads like a real open-source project, not a homework upload.",
     outcome:
-      "Shows interviewers I won't reach for pandas for problems NumPy solves in one line — efficiency matters at scale.",
+      "Shows collaboration-ready habits — critical for any team-based AI or full-stack role.",
     directorsNote:
-      "Shape comments above every array operation. Future me (and every reviewer) knows exactly what dimensions we're working with.",
-    technologies: ["Python", "NumPy", "Vectorization", "Data Arrays", "Scientific Computing"],
+      "Commit messages are documentation. Future me and every reviewer should know why a change happened.",
+    technologies: ["Git", "GitHub", "Documentation", "Collaboration"],
     liveUrl: null,
     screenshots: [
-      {
-        caption: "Array operations dashboard",
-        overlay: "ndarray · axis",
-        variant: "python",
-      },
-      {
-        caption: "Broadcasting in action",
-        overlay: "Vectorize",
-        variant: "python",
-      },
+      { caption: "Repository structure", overlay: "Branch · Merge", variant: "default" },
+      { caption: "Commit history", overlay: "Ship · Document", variant: "default" },
     ],
   },
 
-  "codefinity-python-loops": {
-    title: "Loop Patterns That Don't Break in Prod",
-    subtitle: "Iteration, control flow, and Pythonic efficiency",
-    tagline: "for, while, comprehensions — chosen deliberately, not by habit.",
-    goal: "Master Python iteration patterns — for/while loops, enumerate, zip, and comprehensions — choosing the right tool for readability and performance in data processing scripts.",
+  "LogisticsShippingRates-": {
+    title: "Logistics Shipping Rates Engine",
+    subtitle: "Rate calculation logic for shipping workflows",
+    tagline:
+      "Business logic for computing logistics shipping rates — structured data, rules, and output formatting.",
+    goal: "Build a shipping rates module that handles zone-based pricing, weight tiers, and edge cases — mirroring real logistics software requirements.",
     approach:
-      "Each exercise got two solutions: explicit loop and comprehension. I picked the winner based on clarity, not cleverness.",
+      "Separated rate tables from calculation logic and output formatting so each layer can be tested and updated independently.",
     process: [
-      "Implemented for and while loops with clear exit conditions",
-      "Used enumerate and zip for index-aware iteration",
-      "Refactored loops into list/dict comprehensions where appropriate",
-      "Handled nested loops with early-exit patterns",
-      "Avoided off-by-one errors with boundary test cases",
+      "Defined rate table structures for zones and weight tiers",
+      "Implemented calculation functions with explicit inputs/outputs",
+      "Handled edge cases: zero weight, unknown zones, boundary weights",
+      "Formatted output for downstream systems or reports",
+      "Documented business rules alongside the code",
     ],
     solution:
-      "Clean loop exercises demonstrating Pythonic iteration — the building blocks of ETL scripts, API paginators, and batch processors.",
+      "A shipping rates engine with clear rules, testable functions, and documentation a logistics team could actually use.",
     outcome:
-      "Interviewers see disciplined control flow, not copy-pasted tutorial code.",
+      "Demonstrates translating business rules into reliable software — a core full-stack and database engineering skill.",
     directorsNote:
-      "Comprehensions read great until they don't. I cap at one level of nesting — readability is a feature, not a compromise.",
-    technologies: ["Python", "Control Flow", "Comprehensions", "Iteration", "Git"],
+      "Business rules belong in data or config, not buried in nested if-statements. I kept the logic table-driven from the start.",
+    technologies: ["JavaScript", "Business Logic", "Data Modeling", "APIs"],
     liveUrl: null,
     screenshots: [
-      {
-        caption: "Iteration patterns",
-        overlay: "for · while · zip",
-        variant: "python",
-      },
+      { caption: "Rate calculation flow", overlay: "Zone · Weight", variant: "javascript" },
+      { caption: "Rules engine", overlay: "Rates · Rules", variant: "default" },
     ],
   },
 
-  "codefinity-grouping-sql-data": {
-    title: "GROUP BY Mastery",
-    subtitle: "Aggregations that answer business questions",
-    tagline: "COUNT, SUM, AVG — wired to the questions stakeholders actually ask.",
-    goal: "Use GROUP BY, HAVING, and aggregate functions to summarize datasets — turning raw rows into actionable metrics for reporting and dashboards.",
+  "oaqjp-final-project-emb-ai": {
+    title: "Embedded AI Final Project",
+    subtitle: "Edge AI integration capstone",
+    tagline:
+      "Capstone project applying embedded AI concepts — model integration, inference workflows, and system design.",
+    goal: "Deliver an embedded AI final project that demonstrates understanding of model deployment constraints, inference pipelines, and practical AI system design.",
     approach:
-      "I wrote the business question first, then the SQL. If the question was 'top 5 by revenue,' HAVING and ORDER BY came last, not first.",
+      "Focused on the full pipeline: data input, preprocessing, inference, and output — with clear documentation of trade-offs at each stage.",
     process: [
-      "Grouped data by single and multiple dimensions",
-      "Filtered aggregates with HAVING clauses",
-      "Combined GROUP BY with JOINs for cross-table summaries",
-      "Handled NULL groups and empty result sets",
-      "Validated totals against known sample data",
+      "Defined project scope and embedded AI requirements",
+      "Integrated model inference into the application workflow",
+      "Handled input preprocessing and output postprocessing",
+      "Documented latency, accuracy, and resource trade-offs",
+      "Submitted with reproducible setup instructions",
     ],
     solution:
-      "Aggregation exercises mirroring real analytics queries — cohort counts, revenue rollups, and category breakdowns.",
+      "A complete embedded AI capstone showing end-to-end thinking from model to deployed behavior.",
     outcome:
-      "Direct evidence of database engineering skills for any role touching dashboards, BI, or AI feature stores.",
+      "Anchors my AI developer positioning with a formal capstone — not just tutorials, but structured system work.",
     directorsNote:
-      "GROUP BY column order matters for readability, not just correctness. I align SELECT, GROUP BY, and ORDER BY so the query reads top-to-bottom like a report.",
-    technologies: ["SQL", "GROUP BY", "Aggregates", "HAVING", "Analytics", "PostgreSQL"],
+      "Embedded AI is about constraints. I documented what the model could and couldn't do before calling it done.",
+    technologies: ["AI", "Embedded Systems", "Python", "Machine Learning"],
     liveUrl: null,
     screenshots: [
-      {
-        caption: "Aggregation rollup view",
-        overlay: "GROUP · SUM · AVG",
-        variant: "sql",
-      },
-    ],
-  },
-
-  "codefinity-python-data-structures": {
-    title: "Data Structures for Real Python Work",
-    subtitle: "Lists, dicts, sets, and tuples — chosen with intent",
-    tagline: "The right structure saves you a refactor later.",
-    goal: "Deepen understanding of Python's core data structures — when to use lists vs dicts vs sets, mutability trade-offs, and performance characteristics for common operations.",
-    approach:
-      "For each problem I listed access patterns first: lookup-heavy? dict. Unique values? set. Ordered sequence? list. Structure followed need, not habit.",
-    process: [
-      "Manipulated lists with append, extend, slice, and sort",
-      "Built dict-based lookups and nested configurations",
-      "Used sets for deduplication and membership tests",
-      "Applied tuples for immutable record patterns",
-      "Compared time complexity for common operations",
-    ],
-    solution:
-      "Structured exercises showing intentional data structure selection — the skill that separates script writers from engineers.",
-    outcome:
-      "Foundation work that supports every Python API, AI pipeline, and automation script I build next.",
-    directorsNote:
-      "I default to dicts for config, sets for uniqueness, lists for sequences. Deviating from that default requires a one-line comment explaining why.",
-    technologies: ["Python", "Lists", "Dictionaries", "Sets", "Tuples", "Big-O Basics"],
-    liveUrl: null,
-    screenshots: [
-      {
-        caption: "Structure selection map",
-        overlay: "list · dict · set",
-        variant: "python",
-      },
-    ],
-  },
-
-  "codefinity-conditional-statements-in-python": {
-    title: "Branching Logic Without the Spaghetti",
-    subtitle: "if/elif/else patterns for maintainable Python",
-    tagline: "Every branch should answer one question — clearly.",
-    goal: "Write clear conditional logic in Python — handling edge cases, avoiding deep nesting, and using match/case and ternary expressions where they improve readability.",
-    approach:
-      "Guard clauses first: handle the error/edge case and return early. The happy path stays unindented and obvious.",
-    process: [
-      "Implemented if/elif/else chains for multi-branch decisions",
-      "Refactored nested conditions into flat guard-clause style",
-      "Used boolean short-circuiting for safe property access",
-      "Applied ternary expressions only for simple assignments",
-      "Tested boundary values and falsy edge cases",
-    ],
-    solution:
-      "Conditional exercises demonstrating readable branching — code a reviewer can follow without a whiteboard.",
-    outcome:
-      "Shows I write logic for the next developer, not just the interpreter.",
-    directorsNote:
-      "Three levels of nesting is my hard stop. Beyond that, I extract a function or lookup table — interviews love hearing that rule.",
-    technologies: ["Python", "Control Flow", "Guard Clauses", "Boolean Logic", "Testing"],
-    liveUrl: null,
-    screenshots: [
-      {
-        caption: "Decision tree flow",
-        overlay: "if · elif · else",
-        variant: "python",
-      },
-    ],
-  },
-
-  "codefinity-variables-and-operators-in-python": {
-    title: "Python Building Blocks",
-    subtitle: "Variables, types, and operators done right from day one",
-    tagline: "Strong foundations — no shortcuts that break later.",
-    goal: "Establish solid Python fundamentals — variable assignment, type behavior, operator precedence, and string/number operations — the base every advanced project stands on.",
-    approach:
-      "Explicit types in comments during learning, even with dynamic typing. I wanted to see what Python was doing, not guess.",
-    process: [
-      "Assigned and reassigned variables across scopes",
-      "Used arithmetic, comparison, and logical operators",
-      "Practiced string formatting and concatenation patterns",
-      "Handled type coercion and its pitfalls",
-      "Validated operator precedence with deliberate test cases",
-    ],
-    solution:
-      "Fundamentals exercise set proving methodical learning — the unglamorous work that makes everything else faster.",
-    outcome:
-      "Interviewers trust candidates who nail basics; this repo shows I didn't skip them.",
-    directorsNote:
-      "Dynamic typing isn't an excuse for ambiguous variable names. I name for intent: `total_price`, not `x`.",
-    technologies: ["Python", "Variables", "Operators", "Types", "String Formatting"],
-    liveUrl: null,
-    screenshots: [
-      {
-        caption: "Core syntax foundation",
-        overlay: "Types · Ops",
-        variant: "python",
-      },
-    ],
-  },
-
-  "codefinity-introduction-to-sql": {
-    title: "SQL From Zero to Query-Confident",
-    subtitle: "SELECT, INSERT, UPDATE, DELETE — the full lifecycle",
-    tagline: "Every database engineer starts here. I started properly.",
-    goal: "Learn relational database fundamentals — schema design, CRUD operations, filtering, sorting, and joins — building the SQL foundation required for database engineering and AI data pipelines.",
-    approach:
-      "I ran every query against sample data and verified row counts before and after. No blind execution — same discipline I'd use on production.",
-    process: [
-      "Wrote SELECT queries with WHERE, ORDER BY, and LIMIT",
-      "Performed INSERT, UPDATE, and DELETE with transaction awareness",
-      "Joined tables on primary/foreign key relationships",
-      "Used aliases and calculated columns for readable output",
-      "Validated results against expected row counts",
-    ],
-    solution:
-      "Complete intro SQL exercise track covering the operations used daily in backend and data engineering roles.",
-    outcome:
-      "Baseline proof of database literacy — non-negotiable for my AI + database engineer positioning.",
-    directorsNote:
-      "I treat DELETE like production from day one: always WHERE, always verify count first. Habits form early.",
-    technologies: ["SQL", "CRUD", "JOINs", "Relational DB", "PostgreSQL", "Schema Design"],
-    liveUrl: null,
-    screenshots: [
-      {
-        caption: "Relational schema view",
-        overlay: "Tables · Keys",
-        variant: "sql",
-      },
-      {
-        caption: "CRUD operations flow",
-        overlay: "SELECT · JOIN",
-        variant: "sql",
-      },
-    ],
-  },
-
-  "codefinity-introduction-to-python": {
-    title: "Python: First Lines to First Programs",
-    subtitle: "Syntax, semantics, and the start of every pipeline",
-    tagline: "Where the AI and full-stack journey begins.",
-    goal: "Get productive in Python fast — syntax, functions, modules, and basic I/O — establishing the language skills that power my AI development and full-stack work.",
-    approach:
-      "Small scripts, run often. Every concept got a standalone file I could re-run and modify without untangling a monolith.",
-    process: [
-      "Learned Python syntax, indentation, and comment conventions",
-      "Defined and called functions with parameters and return values",
-      "Organized code into modules and imports",
-      "Handled basic input/output and file operations",
-      "Built small scripts combining multiple concepts",
-    ],
-    solution:
-      "Intro Python track producing runnable scripts — the starting point documented on GitHub for anyone reviewing my learning trajectory.",
-    outcome:
-      "Shows continuous upskilling — critical narrative for career-switch and growth-focused interviews.",
-    directorsNote:
-      "One concept per file during learning. Monoliths hide what you don't understand yet — I wanted every file to be a clear answer to one question.",
-    technologies: ["Python", "Functions", "Modules", "I/O", "Scripting", "Git"],
-    liveUrl: null,
-    screenshots: [
-      {
-        caption: "First Python programs",
-        overlay: "def · import",
-        variant: "python",
-      },
+      { caption: "Inference pipeline", overlay: "Input · Model", variant: "ai" },
+      { caption: "System design", overlay: "Edge · Deploy", variant: "ai" },
     ],
   },
 };
@@ -424,7 +252,6 @@ export function getCaseStudy(slug) {
 
 export function getDefaultCaseStudy(slug, repoName, description, language) {
   const title = repoName
-    .replace(/^codefinity-/i, "")
     .replace(/_/g, " ")
     .split("-")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
@@ -433,10 +260,16 @@ export function getDefaultCaseStudy(slug, repoName, description, language) {
   return {
     title,
     subtitle: description || "Open-source project on GitHub",
-    tagline: "Built with discipline. Documented for review.",
+    tagline: description || "Built with discipline. Documented for review.",
     goal: `Deliver a working ${title} implementation that demonstrates clean code and practical engineering.`,
-    approach: "Structured the work incrementally, validated each step, and kept the codebase readable for reviewers.",
-    process: ["Planned the scope", "Implemented core functionality", "Tested edge cases", "Documented on GitHub"],
+    approach:
+      "Structured the work incrementally, validated each step, and kept the codebase readable for reviewers.",
+    process: [
+      "Planned the scope and requirements",
+      "Implemented core functionality",
+      "Tested edge cases and documented results",
+      "Published on GitHub with clear README",
+    ],
     solution: "A complete project available for review on GitHub.",
     outcome: "Showcases practical skills for technical interviews.",
     directorsNote: "Readable code beats clever code — always.",
@@ -446,6 +279,7 @@ export function getDefaultCaseStudy(slug, repoName, description, language) {
       {
         caption: "Project overview",
         overlay: title.split(" ")[0] ?? "Code",
+        variant: "default",
       },
     ],
   };

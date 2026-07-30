@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }) {
       <Header />
 
       <main id="main-content" className="pt-24">
-        <div className="mx-auto max-w-4xl px-6 py-16">
+        <div className="mx-auto max-w-3xl px-6 py-16">
           <Link
             href="/#projects"
             className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-turquoise-400 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise-400"

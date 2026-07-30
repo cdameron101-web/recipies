@@ -3,11 +3,9 @@ import ScreenshotGallery from "./ScreenshotGallery";
 
 function CaseStudyBlock({ label, children }) {
   return (
-    <section className="border-t border-border/40 py-12">
-      <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-turquoise-400">
-        {label}
-      </p>
-      <div className="text-lg leading-relaxed text-muted">{children}</div>
+    <section className="border-t border-border py-10">
+      <p className="section-label">{label}</p>
+      <div className="mt-4 text-base leading-relaxed text-muted">{children}</div>
     </section>
   );
 }
@@ -19,46 +17,34 @@ export default function CaseStudy({ project }) {
 
   return (
     <article>
-      <header className="mb-12">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-purple-400">
-          Case Study · {project.year}
+      <header className="mb-10">
+        <p className="section-label">
+          Case study · {project.year}
+          {project.language ? ` · ${project.language}` : ""}
         </p>
-        <h1
-          className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
-          style={{
-            textShadow: "0 0 40px rgba(124,58,237,0.25)",
-          }}
-        >
+        <h1 className="font-display mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
           {cs.title}
         </h1>
-        <p className="mt-4 text-xl font-medium text-turquoise-300/90">
-          {cs.subtitle}
-        </p>
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
-          {cs.tagline}
-        </p>
+        <p className="mt-3 text-lg text-accent">{cs.subtitle}</p>
+        <p className="mt-5 max-w-3xl text-muted">{cs.tagline}</p>
 
-        <div className="mt-8 flex flex-wrap gap-4">
+        <div className="mt-8 flex flex-wrap gap-3">
           {liveUrl ? (
             <a
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-gradient-to-r from-turquoise-500 to-purple-600 px-8 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-purple-500/30 transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise-400"
+              className="rounded-lg bg-accent px-6 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90"
             >
               Live site →
             </a>
-          ) : (
-            <span className="rounded-full border border-border/60 px-8 py-3 text-sm font-medium text-muted">
-              Live demo — available on request
-            </span>
-          )}
+          ) : null}
           {githubUrl && (
             <a
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-turquoise-400/50 px-8 py-3 text-sm font-bold uppercase tracking-wider text-turquoise-300 transition-colors hover:border-turquoise-400 hover:bg-turquoise-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise-400"
+              className="rounded-lg border border-border px-6 py-2.5 text-sm font-semibold transition-colors hover:border-accent/40 hover:text-accent"
             >
               View code on GitHub →
             </a>
@@ -68,46 +54,44 @@ export default function CaseStudy({ project }) {
 
       <ScreenshotGallery screenshots={cs.screenshots} />
 
-      <CaseStudyBlock label="The Goal">
+      <CaseStudyBlock label="Goal">
         <p>{cs.goal}</p>
       </CaseStudyBlock>
 
-      <CaseStudyBlock label="My Approach">
+      <CaseStudyBlock label="Approach">
         <p>{cs.approach}</p>
       </CaseStudyBlock>
 
-      <CaseStudyBlock label="The Process">
-        <ol className="space-y-4" role="list">
+      <CaseStudyBlock label="Process">
+        <ol className="space-y-3" role="list">
           {cs.process.map((step, i) => (
-            <li key={step} className="flex gap-4">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-turquoise-500/30 to-purple-600/30 text-sm font-bold text-turquoise-300">
+            <li key={step} className="flex gap-3">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent/10 text-xs font-bold text-accent">
                 {i + 1}
               </span>
-              <span className="pt-1">{step}</span>
+              <span>{step}</span>
             </li>
           ))}
         </ol>
       </CaseStudyBlock>
 
-      <CaseStudyBlock label="The Solution">
-        <p className="mb-6">{cs.solution}</p>
-        <div className="rounded-xl border border-purple-500/30 bg-gradient-to-br from-purple-950/40 to-turquoise-950/30 p-6">
-          <p className="text-sm font-semibold uppercase tracking-wider text-purple-300">
-            Final result
+      <CaseStudyBlock label="Solution">
+        <p className="mb-4">{cs.solution}</p>
+        <div className="glass-panel rounded-xl p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+            Result
           </p>
-          <p className="mt-2 text-foreground">{cs.outcome}</p>
+          <p className="mt-2 text-foreground/90">{cs.outcome}</p>
         </div>
       </CaseStudyBlock>
 
-      <section className="border-t border-border/40 py-12">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-turquoise-400">
-          Technologies
-        </p>
-        <ul className="flex flex-wrap gap-3" role="list">
+      <section className="border-t border-border py-10">
+        <p className="section-label">Technologies</p>
+        <ul className="mt-4 flex flex-wrap gap-2" role="list">
           {cs.technologies.map((tech) => (
             <li
               key={tech}
-              className="rounded-full border border-border/50 bg-surface/50 px-4 py-2 text-sm font-medium backdrop-blur-sm transition-colors hover:border-turquoise-400/50 hover:text-turquoise-300"
+              className="rounded-lg border border-border px-3 py-1.5 text-sm text-muted"
             >
               {tech}
             </li>
@@ -115,27 +99,16 @@ export default function CaseStudy({ project }) {
         </ul>
       </section>
 
-      <section
-        aria-labelledby="directors-note"
-        className="my-12 rounded-2xl border border-purple-500/40 bg-gradient-to-br from-purple-950/50 via-background/80 to-turquoise-950/50 p-8 sm:p-10"
-      >
-        <p
-          id="directors-note"
-          className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300"
-        >
-          Director&apos;s Note
-        </p>
-        <blockquote className="text-xl font-medium leading-relaxed italic text-foreground/90">
+      <section className="glass-panel my-10 rounded-xl p-6 sm:p-8">
+        <p className="section-label">Director&apos;s note</p>
+        <blockquote className="mt-4 text-lg leading-relaxed text-foreground/90">
           &ldquo;{cs.directorsNote}&rdquo;
         </blockquote>
-        <footer className="mt-4 text-sm text-muted">— Christopher Dameron</footer>
+        <footer className="mt-3 text-sm text-muted">— Christopher Dameron</footer>
       </section>
 
-      <div className="flex flex-wrap gap-4 border-t border-border/40 pt-12">
-        <Link
-          href="/#projects"
-          className="text-sm font-semibold text-muted transition-colors hover:text-turquoise-300"
-        >
+      <div className="flex flex-wrap items-center gap-4 border-t border-border pt-8">
+        <Link href="/#projects" className="text-sm text-muted hover:text-accent">
           ← All projects
         </Link>
         {githubUrl && (
@@ -143,9 +116,9 @@ export default function CaseStudy({ project }) {
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto rounded-full bg-gradient-to-r from-turquoise-500 to-purple-600 px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-purple-500/20 transition-opacity hover:opacity-90"
+            className="ml-auto rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90"
           >
-            View code on GitHub
+            View on GitHub
           </a>
         )}
       </div>

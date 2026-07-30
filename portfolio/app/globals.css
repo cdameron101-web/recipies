@@ -1,15 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0c0a14;
-  --foreground: #f4f4f5;
-  --accent: #06b6d4;
-  --accent-muted: #8b5cf6;
-  --surface: rgba(24, 20, 40, 0.75);
-  --muted: #a1a1aa;
-  --border: rgba(139, 92, 246, 0.25);
-  --turquoise: #06b6d4;
-  --purple: #7c3aed;
+  --background: #080b12;
+  --foreground: #f1f5f9;
+  --accent: #22d3ee;
+  --accent-muted: #a78bfa;
+  --surface: rgba(15, 23, 42, 0.6);
+  --muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.12);
 }
 
 @theme inline {
@@ -20,17 +18,18 @@
   --color-surface: var(--surface);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --color-turquoise-200: #99f6e4;
-  --color-turquoise-300: #5eead4;
-  --color-turquoise-400: #2dd4bf;
-  --color-turquoise-500: #14b8a6;
-  --color-turquoise-950: #042f2e;
-  --color-purple-300: #c4b5fd;
-  --color-purple-400: #a78bfa;
-  --color-purple-500: #8b5cf6;
-  --color-purple-600: #7c3aed;
-  --color-purple-950: #2e1065;
-  --font-sans: var(--font-syne);
+  --color-turquoise-200: #a5f3fc;
+  --color-turquoise-300: #67e8f9;
+  --color-turquoise-400: #22d3ee;
+  --color-turquoise-500: #06b6d4;
+  --color-turquoise-950: #083344;
+  --color-purple-300: #d8b4fe;
+  --color-purple-400: #c084fc;
+  --color-purple-500: #a855f7;
+  --color-purple-600: #9333ea;
+  --color-purple-950: #3b0764;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-syne);
   --font-mono: var(--font-jetbrains);
 }
 
@@ -40,35 +39,24 @@ html {
 
 body {
   color: var(--foreground);
-  font-family: var(--font-syne), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   background-color: var(--background);
   background-image:
-    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(6, 182, 212, 0.18) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(124, 58, 237, 0.22) 0%, transparent 50%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
-    radial-gradient(ellipse 50% 30% at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
-    linear-gradient(165deg, #0c0a14 0%, #12082a 40%, #0a1628 100%);
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(34, 211, 238, 0.08), transparent),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(167, 139, 250, 0.06), transparent),
+    linear-gradient(180deg, #080b12 0%, #0c1019 100%);
   background-attachment: fixed;
   min-height: 100vh;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--turquoise) 35%, transparent);
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -76,55 +64,26 @@ body {
   }
 }
 
-@keyframes gradient-shift {
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: scale(1) translate(0, 0);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.05) translate(2%, -2%);
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 28s linear infinite;
-}
-
 .animate-fade-up {
-  animation: fade-up 0.8s ease-out both;
-}
-
-.animate-gradient-shift {
-  animation: gradient-shift 12s ease-in-out infinite;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+  animation: fade-up 0.7s ease-out both;
 }
 
 .glass-panel {
-  background: rgba(24, 20, 40, 0.55);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
 }
 
-.text-shadow-glow {
-  text-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.8),
-    0 0 40px rgba(124, 58, 237, 0.5),
-    0 0 60px rgba(6, 182, 212, 0.35);
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.font-display {
+  font-family: var(--font-syne), system-ui, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -132,10 +91,7 @@ body {
     scroll-behavior: auto;
   }
 
-  .animate-marquee,
-  .animate-fade-up,
-  .animate-gradient-shift,
-  .animate-float {
+  .animate-fade-up {
     animation: none;
   }
 }

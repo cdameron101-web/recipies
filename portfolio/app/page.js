@@ -22,7 +22,7 @@ export default async function Home() {
         <section
           id="contact"
           aria-labelledby="contact-heading"
-          className="border-t border-purple-500/20 bg-surface/40 py-24 backdrop-blur-sm"
+          className="border-t border-border py-24"
         >
           <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2 lg:gap-24">
             <div>

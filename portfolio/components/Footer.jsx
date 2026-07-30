@@ -35,8 +35,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-surface" role="contentinfo">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-6 py-12 sm:flex-row">
+    <footer className="border-t border-border py-12" role="contentinfo">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-6 sm:flex-row">
         <div className="text-center sm:text-left">
           <Link
             href="/"

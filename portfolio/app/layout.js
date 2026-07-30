@@ -1,12 +1,18 @@
-import { Syne, JetBrains_Mono } from "next/font/google";
+import { Inter, Syne, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const syne = Syne({
   variable: "--font-syne",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -24,16 +30,7 @@ export const metadata = {
     template: `%s | ${site.name}`,
   },
   description:
-    "Portfolio of Christopher Dameron — AI developer, database engineer, and full-stack developer. Quiet professional, clean code, GitHub projects.",
-  keywords: [
-    "Christopher Dameron",
-    "AI developer",
-    "database engineer",
-    "full-stack developer",
-    "Python",
-    "SQL",
-    "GitHub",
-  ],
+    "Portfolio of Christopher Dameron — AI developer, database engineer, and full-stack developer.",
   authors: [{ name: site.name, email: site.email }],
   creator: site.name,
   openGraph: {
@@ -43,18 +40,9 @@ export const metadata = {
     siteName: `${site.name} Portfolio`,
     title: `${site.name} | AI & Full-Stack Developer`,
     description:
-      "AI developer, database engineer, and full-stack developer. View GitHub projects and get in touch.",
+      "AI developer, database engineer, and full-stack developer. View projects and get in touch.",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} | AI & Full-Stack Developer`,
-    description:
-      "AI developer, database engineer, and full-stack developer. View GitHub projects and get in touch.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 const personJsonLd = {
@@ -72,7 +60,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
+      className={`${inter.variable} ${syne.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >
       <head>
         <script
