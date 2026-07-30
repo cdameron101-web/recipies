@@ -1,5 +1,11 @@
 import { site } from "./site";
 import { getCaseStudy, getDefaultCaseStudy } from "./caseStudies";
+import {
+  FEATURED_SLUGS,
+  isCurrentMonth,
+  isFeaturedSlug,
+  manualProjects,
+} from "./featuredProjects";
 
 const GITHUB_API = `https://api.github.com/users/${site.github.username}/repos?sort=pushed&per_page=100`;
 
@@ -71,19 +77,40 @@ function enrichWithCaseStudy(repo) {
   };
 }
 
+function shouldShowInPortfolio(repo) {
+  if (!shouldIncludeRepo(repo)) return false;
+  if (isFeaturedSlug(repo.name)) return true;
+  return (
+    isCurrentMonth(repo.pushed_at) ||
+    isCurrentMonth(repo.created_at)
+  );
+}
+
+function featuredRank(slug) {
+  const index = FEATURED_SLUGS.indexOf(slug);
+  return index === -1 ? FEATURED_SLUGS.length + 1 : index;
+}
+
 function mergeAndSort(repos) {
   const bySlug = new Map();
 
-  for (const repo of repos) {
-    if (!shouldIncludeRepo(repo)) continue;
+  for (const repo of manualProjects) {
     bySlug.set(repo.name, repo);
   }
 
+  for (const repo of repos) {
+    if (!shouldShowInPortfolio(repo)) continue;
+    bySlug.set(repo.name, { ...bySlug.get(repo.name), ...repo });
+  }
+
   return [...bySlug.values()]
-    .sort(
-      (a, b) =>
+    .sort((a, b) => {
+      const rankDiff = featuredRank(a.name) - featuredRank(b.name);
+      if (rankDiff !== 0) return rankDiff;
+      return (
         new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
-    )
+      );
+    })
     .map(enrichWithCaseStudy);
 }
 
@@ -106,15 +133,7 @@ export async function getGitHubProjects() {
 }
 
 function getFallbackProjects() {
-  const slugs = [
-    "lua_practice",
-    "Kelvin-Weather-JavaScript",
-    "Chris-Repository",
-    "heath_census",
-    "github-final-project",
-    "LogisticsShippingRates-",
-    "oaqjp-final-project-emb-ai",
-  ];
+  const slugs = FEATURED_SLUGS;
 
   return slugs.map((slug) => {
     const caseStudy =

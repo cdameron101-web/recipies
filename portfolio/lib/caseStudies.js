@@ -4,6 +4,64 @@ import { site } from "./site";
  * Case study content keyed by GitHub repo slug.
  */
 export const caseStudies = {
+  "syntax-translator": {
+    title: "Syntax Translator",
+    subtitle: "Cross-language syntax comparison and translation",
+    tagline:
+      "An interactive tool for translating and comparing programming syntax across languages.",
+    goal: "Build a practical syntax translator that helps developers move between languages quickly — parsing input, mapping constructs, and presenting readable side-by-side output.",
+    approach:
+      "Separated parsing, translation rules, and presentation layers so each language pair can be added without rewriting the core UI.",
+    process: [
+      "Defined input/output formats and supported language pairs",
+      "Built a translation pipeline with explicit rule mappings",
+      "Designed a responsive UI for source input and translated output",
+      "Handled edge cases: invalid syntax, unsupported constructs, empty input",
+      "Documented usage and extension points in the README",
+    ],
+    solution:
+      "A working syntax translator with a clear workflow from source code to translated output — ready to extend with additional languages.",
+    outcome:
+      "Demonstrates language tooling, parsing thinking, and front-end UX for developer utilities.",
+    directorsNote:
+      "Translation rules live in data, not nested conditionals. Adding a language should mean adding a map, not rewriting the engine.",
+    technologies: ["JavaScript", "Parsing", "UI/UX", "Developer Tools"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Source input", overlay: "Parse · Input", variant: "javascript" },
+      { caption: "Translated output", overlay: "Map · Output", variant: "default" },
+    ],
+  },
+
+  "scoundrel-background-generator": {
+    title: "Scoundrel Background Generator",
+    subtitle: "Themed visuals for the Scoundrel card game",
+    tagline:
+      "Generate dungeon-style backgrounds tailored to Scoundrel rooms, suits, and card types.",
+    goal: "Create a generator that produces distinctive Scoundrel-themed backgrounds — monsters, weapons, potions, and dungeon atmosphere — for use in digital or print play.",
+    approach:
+      "Modeled card types and room themes as parameters, then built a generation pipeline that composes layered visuals from reusable style tokens.",
+    process: [
+      "Mapped Scoundrel card types (monsters, weapons, potions) to visual themes",
+      "Designed layered background compositions with configurable palettes",
+      "Built preview and export flow for generated assets",
+      "Tuned contrast and readability for card overlays",
+      "Published generator logic with clear customization hooks",
+    ],
+    solution:
+      "A background generator that turns game context into polished dungeon visuals — fast iteration for different room moods and card mixes.",
+    outcome:
+      "Shows creative coding, parametric design, and game-adjacent tooling — strong portfolio material for front-end and interactive roles.",
+    directorsNote:
+      "Every background is parameterized. Hard-coding one look per card type would have killed iteration speed.",
+    technologies: ["JavaScript", "Canvas/CSS", "Generative UI", "Game Design"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Dungeon theme", overlay: "Room · Mood", variant: "lua" },
+      { caption: "Card-type layers", overlay: "♠ ♦ ♥", variant: "default" },
+    ],
+  },
+
   lua_practice: {
     title: "Mystic Moon Potion Shop",
     subtitle: "Lua game logic with structured state management",

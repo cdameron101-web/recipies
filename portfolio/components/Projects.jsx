@@ -31,7 +31,7 @@ export default function Projects({ projects = [] }) {
           Recent projects
         </h2>
         <p className="mt-4 max-w-2xl text-muted">
-          Original work from{" "}
+          Featured work and projects from this month on{" "}
           <a
             href={site.github.url}
             target="_blank"
