@@ -1,35 +1,33 @@
-# Christopher Dameron — Portfolio
+# Portfolio
 
-Next.js developer portfolio with GitHub case studies, contact form, and turquoise/purple theme.
+Christopher Dameron's developer portfolio — Next.js, GitHub case studies, and contact form.
 
-## Run locally
-
-From the repo root:
+## Run
 
 ```bash
-cd portfolio
 npm install
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-> **Important:** Run commands from the `portfolio/` folder, not the repo root. The recipes app and portfolio are separate projects.
-
-## Build for production
+## Build
 
 ```bash
-cd portfolio
 npm run build
 npm start
 ```
 
 ## Deploy
 
-Deploy the `portfolio/` folder to [Vercel](https://vercel.com) (recommended for Next.js). Set root directory to `portfolio` if deploying from the monorepo.
+Deploy this folder to [Vercel](https://vercel.com). Set root directory to `portfolio` when deploying from the monorepo.
 
 ## Customize
 
-- Personal info: `lib/site.js`
-- Case study copy: `lib/caseStudies.js`
-- GitHub username: `lib/site.js` → `github.username`
+- `lib/site.js` — personal info and contact details
+- `lib/caseStudies.js` — project case study content
+- `lib/github.js` — GitHub username and repo filters
+
+## Other projects in this repo
+
+The **Recipes PWA** is a separate app in `../client/` and `../server/`. See [RECIPES.md](../RECIPES.md) in the repo root.

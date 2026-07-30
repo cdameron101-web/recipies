@@ -4,44 +4,6 @@ import { site } from "./site";
  * Case study content keyed by GitHub repo slug.
  */
 export const caseStudies = {
-  recipies: {
-    title: "Recipes PWA",
-    subtitle: "Full-stack recipe app with offline favorites",
-    tagline:
-      "A production-ready Progressive Web App for browsing meals, saving favorites offline, and proxying API calls through a secure Express backend.",
-    goal: "Build an installable recipe browser that works online and offline — hiding API keys on the server, caching intelligently, and delivering a polished UX with dark mode and accessibility built in.",
-    approach:
-      "Split the stack cleanly: React + Vite client, Express proxy server, IndexedDB for offline favorites, and a service worker with explicit cache strategies per resource type.",
-    process: [
-      "Designed REST proxy routes for TheMealDB search, categories, and meal details",
-      "Built React UI with TanStack Query, shadcn/ui, and responsive recipe cards",
-      "Implemented IndexedDB favorites with offline read/write support",
-      "Authored service worker with precache, stale-while-revalidate, and network-first policies",
-      "Added PWA manifest, theme toggle, and accessibility landmarks throughout",
-    ],
-    solution:
-      "A complete recipes platform — search, detail views, favorites that persist offline, and one-click install as a PWA. API keys never touch the client bundle.",
-    outcome:
-      "Demonstrates full-stack ownership: front-end craft, backend security, database design, and DevOps-ready project structure — the kind of end-to-end project interviewers ask for.",
-    directorsNote:
-      "Every API call goes through the proxy. If the key leaks to the client, the architecture failed — I treated that as a hard requirement from day one.",
-    technologies: [
-      "TypeScript",
-      "React",
-      "Vite",
-      "Express",
-      "IndexedDB",
-      "PWA",
-      "Tailwind CSS",
-    ],
-    liveUrl: null,
-    screenshots: [
-      { caption: "Recipe search & browse", overlay: "Search · Browse", variant: "javascript" },
-      { caption: "Offline favorites", overlay: "Offline · PWA", variant: "ai" },
-      { caption: "Express API proxy", overlay: "Secure · API", variant: "default" },
-    ],
-  },
-
   lua_practice: {
     title: "Mystic Moon Potion Shop",
     subtitle: "Lua game logic with structured state management",

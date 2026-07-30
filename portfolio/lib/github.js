@@ -12,21 +12,7 @@ const EXCLUDED_REPO = [
   /^CODE_OF_CONDUCT/i,
   /^testrepo$/i,
   /^peer-review$/i,
-];
-
-/** Featured repos under other accounts (e.g. org projects) */
-const EXTERNAL_REPOS = [
-  {
-    name: "recipies",
-    full_name: "cdameron101-web/recipies",
-    html_url: "https://github.com/cdameron101-web/recipies",
-    description: "Production-ready recipe PWA with offline favorites and Express API proxy",
-    language: "TypeScript",
-    pushed_at: "2026-07-30T00:00:00Z",
-    stargazers_count: 0,
-    fork: false,
-    homepage: null,
-  },
+  /^recipies$/i,
 ];
 
 function shouldIncludeRepo(repo) {
@@ -51,7 +37,6 @@ function inferTags(name, language, caseStudy) {
     tags.add("JavaScript");
   if (lower.includes("lua")) tags.add("Lua");
   if (lower.includes("ai") || lower.includes("emb")) tags.add("AI");
-  if (lower.includes("recip")) tags.add("PWA");
   return [...tags].slice(0, 4);
 }
 
@@ -94,12 +79,6 @@ function mergeAndSort(repos) {
     bySlug.set(repo.name, repo);
   }
 
-  for (const repo of EXTERNAL_REPOS) {
-    if (!bySlug.has(repo.name)) {
-      bySlug.set(repo.name, repo);
-    }
-  }
-
   return [...bySlug.values()]
     .sort(
       (a, b) =>
@@ -128,7 +107,6 @@ export async function getGitHubProjects() {
 
 function getFallbackProjects() {
   const slugs = [
-    "recipies",
     "lua_practice",
     "Kelvin-Weather-JavaScript",
     "Chris-Repository",
@@ -139,7 +117,6 @@ function getFallbackProjects() {
   ];
 
   return slugs.map((slug) => {
-    const external = EXTERNAL_REPOS.find((r) => r.name === slug);
     const caseStudy =
       getCaseStudy(slug) ?? getDefaultCaseStudy(slug, slug, null, null);
 
@@ -153,11 +130,10 @@ function getFallbackProjects() {
       tags: caseStudy.technologies.slice(0, 4),
       year: new Date().getFullYear(),
       link: caseStudy.liveUrl,
-      github:
-        external?.html_url ?? `${site.github.url}/${slug}`,
+      github: `${site.github.url}/${slug}`,
       role: site.roles[0],
       stars: 0,
-      language: external?.language ?? null,
+      language: null,
       pushedAt: new Date().toISOString(),
       caseStudy,
     };
