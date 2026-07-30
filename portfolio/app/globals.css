@@ -82,6 +82,36 @@ body {
   color: var(--accent);
 }
 
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-canvas {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(34, 211, 238, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 80% 30%, rgba(167, 139, 250, 0.16), transparent 50%),
+    linear-gradient(180deg, #080b12 0%, #0c1019 100%);
+}
+
+.hero-grid {
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
 .font-display {
   font-family: var(--font-syne), system-ui, sans-serif;
 }
@@ -93,5 +123,9 @@ body {
 
   .animate-fade-up {
     animation: none;
+  }
+
+  .hero-canvas {
+    display: none;
   }
 }

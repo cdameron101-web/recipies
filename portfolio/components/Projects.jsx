@@ -31,14 +31,14 @@ export default function Projects({ projects = [] }) {
           Recent projects
         </h2>
         <p className="mt-4 max-w-2xl text-muted">
-          Featured work and projects from this month on{" "}
+          Featured work and July projects on{" "}
           <a
-            href={site.github.url}
+            href={site.github.orgUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent hover:underline"
           >
-            @{site.github.username}
+            @{site.github.org}
           </a>
           . Each card links to a full case study.
         </p>

@@ -1,15 +1,13 @@
 import { site } from "./site";
 import { getCaseStudy, getDefaultCaseStudy } from "./caseStudies";
-import {
-  FEATURED_SLUGS,
-  isCurrentMonth,
-  isFeaturedSlug,
-  manualProjects,
-} from "./featuredProjects";
+import { FEATURED_SLUGS, isCurrentMonth, isFeaturedSlug } from "./featuredProjects";
 
-const GITHUB_API = `https://api.github.com/users/${site.github.username}/repos?sort=pushed&per_page=100`;
+const GITHUB_SOURCES = [
+  `https://api.github.com/users/${site.github.org}/repos?sort=pushed&per_page=100`,
+  `https://api.github.com/users/${site.github.username}/repos?sort=pushed&per_page=100`,
+];
 
-/** Repos to hide — tutorial / bootcamp / accidental uploads */
+/** Repos to hide — tutorial / bootcamp / accidental uploads / monorepo app */
 const EXCLUDED_REPO = [
   /^codefinity-/i,
   /^coursera-/i,
@@ -38,11 +36,15 @@ function inferTags(name, language, caseStudy) {
     tags.add("SQL");
     tags.add("Database");
   }
-  if (lower.includes("python") || lower.includes("jupyter")) tags.add("Python");
+  if (lower.includes("python") || lower.includes("fraud")) tags.add("Python");
   if (lower.includes("javascript") || lower.includes("weather"))
     tags.add("JavaScript");
+  if (lower.includes("typescript") || lower.includes("news"))
+    tags.add("TypeScript");
   if (lower.includes("lua")) tags.add("Lua");
-  if (lower.includes("ai") || lower.includes("emb")) tags.add("AI");
+  if (lower.includes("ai") || lower.includes("emb") || lower.includes("fraud"))
+    tags.add("AI");
+  if (lower.includes("pwa") || lower.includes("podcast")) tags.add("PWA");
   return [...tags].slice(0, 4);
 }
 
@@ -94,13 +96,9 @@ function featuredRank(slug) {
 function mergeAndSort(repos) {
   const bySlug = new Map();
 
-  for (const repo of manualProjects) {
-    bySlug.set(repo.name, repo);
-  }
-
   for (const repo of repos) {
     if (!shouldShowInPortfolio(repo)) continue;
-    bySlug.set(repo.name, { ...bySlug.get(repo.name), ...repo });
+    bySlug.set(repo.name, repo);
   }
 
   return [...bySlug.values()]
@@ -114,17 +112,24 @@ function mergeAndSort(repos) {
     .map(enrichWithCaseStudy);
 }
 
+async function fetchAllRepos() {
+  const responses = await Promise.all(
+    GITHUB_SOURCES.map((url) =>
+      fetch(url, { next: { revalidate: 3600 } }).then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`GitHub API responded with ${response.status} for ${url}`);
+        }
+        return response.json();
+      })
+    )
+  );
+
+  return responses.flat();
+}
+
 export async function getGitHubProjects() {
   try {
-    const response = await fetch(GITHUB_API, {
-      next: { revalidate: 3600 },
-    });
-
-    if (!response.ok) {
-      throw new Error(`GitHub API responded with ${response.status}`);
-    }
-
-    const repos = await response.json();
+    const repos = await fetchAllRepos();
     return mergeAndSort(repos);
   } catch (error) {
     console.error("[github] Failed to fetch repos:", error);
@@ -133,9 +138,7 @@ export async function getGitHubProjects() {
 }
 
 function getFallbackProjects() {
-  const slugs = FEATURED_SLUGS;
-
-  return slugs.map((slug) => {
+  return FEATURED_SLUGS.map((slug) => {
     const caseStudy =
       getCaseStudy(slug) ?? getDefaultCaseStudy(slug, slug, null, null);
 
@@ -149,7 +152,7 @@ function getFallbackProjects() {
       tags: caseStudy.technologies.slice(0, 4),
       year: new Date().getFullYear(),
       link: caseStudy.liveUrl,
-      github: `${site.github.url}/${slug}`,
+      github: `${site.github.orgUrl}/${slug}`,
       role: site.roles[0],
       stars: 0,
       language: null,

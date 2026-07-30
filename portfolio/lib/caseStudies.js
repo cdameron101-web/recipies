@@ -33,32 +33,284 @@ export const caseStudies = {
     ],
   },
 
-  "scoundrel-background-generator": {
-    title: "Scoundrel Background Generator",
-    subtitle: "Themed visuals for the Scoundrel card game",
+  "scoundrel-game": {
+    title: "Scoundrel Card Game",
+    subtitle: "Digital dungeon crawl with a standard deck",
     tagline:
-      "Generate dungeon-style backgrounds tailored to Scoundrel rooms, suits, and card types.",
-    goal: "Create a generator that produces distinctive Scoundrel-themed backgrounds — monsters, weapons, potions, and dungeon atmosphere — for use in digital or print play.",
+      "A JavaScript implementation of the Scoundrel solo roguelike card game — monsters, weapons, and potions in every room.",
+    goal: "Build a playable Scoundrel experience in the browser with correct room logic, combat rules, and weapon constraints.",
     approach:
-      "Modeled card types and room themes as parameters, then built a generation pipeline that composes layered visuals from reusable style tokens.",
+      "Modeled each room as four face-up cards with explicit resolution order — avoid, fight, equip, and heal — keeping game state in one predictable structure.",
     process: [
-      "Mapped Scoundrel card types (monsters, weapons, potions) to visual themes",
-      "Designed layered background compositions with configurable palettes",
-      "Built preview and export flow for generated assets",
-      "Tuned contrast and readability for card overlays",
-      "Published generator logic with clear customization hooks",
+      "Implemented the 44-card Scoundrel deck and room dealing rules",
+      "Built combat with barehanded vs weapon damage calculations",
+      "Enforced weapon tier constraints and one potion per turn",
+      "Added room avoidance with no-back-to-back skips",
+      "Tested win/loss paths and edge-case card combinations",
     ],
     solution:
-      "A background generator that turns game context into polished dungeon visuals — fast iteration for different room moods and card mixes.",
+      "A working Scoundrel game that follows the original ruleset and plays smoothly in the browser.",
     outcome:
-      "Shows creative coding, parametric design, and game-adjacent tooling — strong portfolio material for front-end and interactive roles.",
+      "Shows game logic, state management, and translating paper rules into reliable code.",
     directorsNote:
-      "Every background is parameterized. Hard-coding one look per card type would have killed iteration speed.",
-    technologies: ["JavaScript", "Canvas/CSS", "Generative UI", "Game Design"],
+      "Card games punish off-by-one state bugs. I made every rule a named function before wiring the UI.",
+    technologies: ["JavaScript", "Game Logic", "State Management", "HTML/CSS"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Room layout", overlay: "Deal · Choose", variant: "lua" },
+      { caption: "Combat flow", overlay: "Fight · Equip", variant: "javascript" },
+    ],
+  },
+
+  "background-generator": {
+    title: "Scoundrel Background Generator",
+    subtitle: "Themed dungeon visuals for card rooms",
+    tagline:
+      "Generate atmospheric backgrounds for Scoundrel rooms — dungeon mood, suit accents, and card-type styling.",
+    goal: "Create a generator that produces distinctive Scoundrel-themed backgrounds for digital play or print layouts.",
+    approach:
+      "Parameterized room themes and card-type palettes so each generated background stays readable with cards on top.",
+    process: [
+      "Mapped Scoundrel suits and card roles to color and texture tokens",
+      "Built layered background compositions from reusable style presets",
+      "Added preview flow for quick iteration on room themes",
+      "Tuned contrast so card values stay legible on generated art",
+      "Published with clear customization hooks for new themes",
+    ],
+    solution:
+      "A background generator that turns game context into polished dungeon visuals in seconds.",
+    outcome:
+      "Pairs with the Scoundrel game project — shows creative coding and parametric design skills.",
+    directorsNote:
+      "Backgrounds are parameters, not one-off images. That kept iteration fast when room rules changed.",
+    technologies: ["JavaScript", "Generative UI", "CSS", "Game Design"],
     liveUrl: null,
     screenshots: [
       { caption: "Dungeon theme", overlay: "Room · Mood", variant: "lua" },
-      { caption: "Card-type layers", overlay: "♠ ♦ ♥", variant: "default" },
+      { caption: "Suit accents", overlay: "♠ ♦ ♥", variant: "default" },
+    ],
+  },
+
+  "news-reader": {
+    title: "Dynamic News Reader",
+    subtitle: "Full-stack news app with live feeds",
+    tagline:
+      "A TypeScript news reader with API-backed articles, category filtering, and a responsive reading experience.",
+    goal: "Deliver a dynamic news application that fetches live headlines, handles loading states, and keeps the reading UX fast on mobile and desktop.",
+    approach:
+      "Split the app into a typed API layer, server routes, and a client UI — data fetching never lives inside presentational components.",
+    process: [
+      "Designed API integration for news endpoints with error handling",
+      "Built server and web client with shared TypeScript patterns",
+      "Implemented category navigation and article detail views",
+      "Added loading, empty, and failure UI states",
+      "Verified responsive layout across breakpoints",
+    ],
+    solution:
+      "A full-stack news reader that loads live content reliably and degrades gracefully when feeds fail.",
+    outcome:
+      "Demonstrates TypeScript full-stack skills, API integration, and production-minded UX.",
+    directorsNote:
+      "News feeds fail. I built empty and error states first so the app never looks broken.",
+    technologies: ["TypeScript", "Node.js", "APIs", "Full-Stack"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Headline feed", overlay: "Fetch · Filter", variant: "javascript" },
+      { caption: "Article view", overlay: "Read · Share", variant: "default" },
+    ],
+  },
+
+  "sentinel-fraud-prevention-decision-engine": {
+    title: "Sentinel Fraud Decision Engine",
+    subtitle: "Credit card fraud prevention pipeline",
+    tagline:
+      "A Python decision engine that scores transactions and flags suspicious credit card activity.",
+    goal: "Build a fraud prevention system that evaluates transaction signals, applies decision rules, and outputs actionable risk scores for review.",
+    approach:
+      "Separated feature extraction, rule evaluation, and scoring into testable modules — business logic stays out of the entrypoint.",
+    process: [
+      "Defined fraud signals and transaction feature schema",
+      "Implemented rule-based scoring with configurable thresholds",
+      "Handled edge cases: missing fields, duplicate events, boundary amounts",
+      "Documented decision paths for audit and interview walk-through",
+      "Validated outputs against labeled test scenarios",
+    ],
+    solution:
+      "A Sentinel-style fraud engine with clear inputs, explainable decisions, and structured output for downstream systems.",
+    outcome:
+      "Direct evidence of AI-adjacent systems work — rules, data quality, and decision pipelines.",
+    directorsNote:
+      "Fraud systems need explainability. Every flag traces back to a named rule, not a black box.",
+    technologies: ["Python", "Decision Engines", "Fraud Prevention", "Data Pipelines"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Transaction scoring", overlay: "Score · Flag", variant: "ai" },
+      { caption: "Rule pipeline", overlay: "Rules · Audit", variant: "python" },
+    ],
+  },
+
+  "podcast-player": {
+    title: "Podcast Player PWA",
+    subtitle: "Search, subscribe, and listen offline",
+    tagline:
+      "A podcast player progressive web app — search shows, manage subscriptions, and listen with offline support.",
+    goal: "Build a podcast PWA that searches external catalogs, persists subscriptions, and keeps playback working when connectivity drops.",
+    approach:
+      "Treated offline playback and subscription state as first-class requirements — not add-ons after the happy path.",
+    process: [
+      "Integrated podcast search and episode metadata APIs",
+      "Built subscription management and playback queue logic",
+      "Added service worker caching for offline listening",
+      "Designed mobile-first controls for play, pause, and skip",
+      "Tested install flow and offline edge cases",
+    ],
+    solution:
+      "A podcast PWA that behaves like a native app — search, subscribe, play, and survive offline.",
+    outcome:
+      "Shows PWA patterns, media APIs, and the kind of full-stack JS work interviewers look for.",
+    directorsNote:
+      "Offline isn't a feature flag — it's a state the UI has to handle from day one.",
+    technologies: ["JavaScript", "PWA", "Service Workers", "Media APIs"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Search & subscribe", overlay: "Find · Save", variant: "javascript" },
+      { caption: "Offline playback", overlay: "Play · Cache", variant: "default" },
+    ],
+  },
+
+  "compliment-and-joke-generator": {
+    title: "Compliment & Joke Generator",
+    subtitle: "Lightweight random content app",
+    tagline:
+      "A JavaScript app that generates compliments and jokes on demand — simple UI, instant feedback.",
+    goal: "Build a fun generator app with clean DOM updates, button-driven interactions, and readable randomization logic.",
+    approach:
+      "Kept content arrays separate from rendering — adding new jokes or compliments means editing data, not UI code.",
+    process: [
+      "Structured compliment and joke content as data arrays",
+      "Built random selection without immediate repeats",
+      "Wired button interactions with accessible labels",
+      "Styled for mobile-first readability",
+      "Published to GitHub with setup notes",
+    ],
+    solution: "A polished micro-app that delivers instant random content with minimal UI friction.",
+    outcome: "Shows JavaScript DOM skills and attention to small UX details.",
+    directorsNote: "Even toy apps deserve separated data and view layers.",
+    technologies: ["JavaScript", "HTML/CSS", "DOM APIs"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Generator UI", overlay: "Random · Go", variant: "javascript" },
+    ],
+  },
+
+  "reaction-timer": {
+    title: "Reaction Timer",
+    subtitle: "Measure response speed in milliseconds",
+    tagline: "An HTML/JS reaction timer that tests how fast you click when the signal fires.",
+    goal: "Create a reaction timer with clear start/wait/go states and accurate elapsed time measurement.",
+    approach: "Used timer functions and explicit game states — no timing logic hidden in click handlers.",
+    process: [
+      "Defined wait, ready, and result states",
+      "Measured click latency with high-resolution timing",
+      "Handled false starts and early clicks",
+      "Displayed results with clear reset flow",
+    ],
+    solution: "A reaction timer with honest measurement and immediate feedback.",
+    outcome: "Demonstrates timer APIs, state machines, and browser event handling.",
+    directorsNote: "False starts are a state, not an alert — the UI should recover cleanly.",
+    technologies: ["JavaScript", "HTML", "Timers"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Wait for green", overlay: "Wait · Go", variant: "javascript" },
+    ],
+  },
+
+  "reaction-game": {
+    title: "Reaction Game",
+    subtitle: "Timer-driven reaction challenge",
+    tagline:
+      "A reaction game built on JavaScript timer functions — test reflexes across rounds.",
+    goal: "Extend the reaction timer into a multi-round game with scoring and progressive difficulty.",
+    approach: "Reused core timing logic across rounds with a shared scoreboard module.",
+    process: [
+      "Built round-based flow on top of timer primitives",
+      "Tracked scores and best times across sessions",
+      "Added visual feedback for hits and misses",
+      "Tested timing accuracy across browsers",
+    ],
+    solution: "A replayable reaction game with scoring and consistent timing behavior.",
+    outcome: "Shows incremental feature building on a solid timing foundation.",
+    directorsNote: "I extracted shared timer logic before adding rounds — copy-paste would have drifted.",
+    technologies: ["JavaScript", "HTML", "Game Logic"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Round scoring", overlay: "Score · Time", variant: "javascript" },
+    ],
+  },
+
+  "pong-vs-cpu": {
+    title: "Pong vs CPU",
+    subtitle: "Classic arcade paddle game",
+    tagline: "Browser Pong against a CPU opponent — collision detection, scoring, and game loop.",
+    goal: "Implement Pong with smooth animation, paddle controls, and a CPU opponent that scales difficulty.",
+    approach: "Central game loop with separated physics, input, and render updates.",
+    process: [
+      "Built canvas rendering and requestAnimationFrame loop",
+      "Implemented ball physics and paddle collision",
+      "Added CPU tracking with tunable difficulty",
+      "Tracked scores and win conditions",
+    ],
+    solution: "Playable Pong vs CPU with responsive controls and stable frame timing.",
+    outcome: "Classic game-dev portfolio piece — loops, collision, and input in one package.",
+    directorsNote: "The game loop owns timing. Input and physics subscribe to it, not the other way around.",
+    technologies: ["JavaScript", "Canvas", "Game Loop"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Pong arena", overlay: "Paddle · Score", variant: "javascript" },
+    ],
+  },
+
+  "maze-game": {
+    title: "Maze Challenge",
+    subtitle: "Navigate generated maze paths",
+    tagline: "An HTML maze game — pathfinding, player movement, and win detection.",
+    goal: "Build a maze challenge with navigable paths, collision walls, and a clear finish state.",
+    approach: "Grid-based maze representation with movement tied to keyboard input and wall checks.",
+    process: [
+      "Defined maze grid and wall collision rules",
+      "Implemented player movement and boundary checks",
+      "Added start, play, and win states",
+      "Styled for clarity on small screens",
+    ],
+    solution: "A completable maze game with tight movement and obvious win feedback.",
+    outcome: "Shows grid logic, input handling, and game state basics.",
+    directorsNote: "Grid coordinates beat pixel collision for mazes — simpler to debug.",
+    technologies: ["HTML", "JavaScript", "Game Logic"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Maze grid", overlay: "Move · Win", variant: "default" },
+    ],
+  },
+
+  "snake-game": {
+    title: "Snake Game",
+    subtitle: "Classic snake on a grid",
+    tagline: "A snake game with growing tail, food spawning, and game-over detection.",
+    goal: "Implement classic snake mechanics — movement, growth, collision, and score tracking.",
+    approach: "Tick-based grid updates with direction queue to prevent instant reverse crashes.",
+    process: [
+      "Built grid snake movement with direction queue",
+      "Implemented food spawn and tail growth",
+      "Detected wall and self collisions",
+      "Added score display and restart flow",
+    ],
+    solution: "A playable snake game that handles the classic edge cases without feel bugs.",
+    outcome: "Fundamental game-dev exercise done cleanly — good for technical interviews.",
+    directorsNote: "Direction queue prevents the classic 'die by pressing reverse on the same tick' bug.",
+    technologies: ["JavaScript", "Game Logic", "Grid"],
+    liveUrl: null,
+    screenshots: [
+      { caption: "Snake grid", overlay: "Eat · Grow", variant: "javascript" },
     ],
   },
 

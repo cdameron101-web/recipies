@@ -10,6 +10,8 @@ export const site = {
   github: {
     username: "cdameron101",
     url: "https://github.com/cdameron101",
+    org: "cdameron101-web",
+    orgUrl: "https://github.com/cdameron101-web",
   },
   roles: ["AI Developer", "Database Engineer", "Full-Stack Developer"],
   bio: [
