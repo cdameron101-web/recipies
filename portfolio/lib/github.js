@@ -40,9 +40,7 @@ function enrichWithCaseStudy(repo) {
     subtitle: caseStudy.subtitle,
     description: caseStudy.tagline,
     longDescription: caseStudy.goal,
-    image:
-      caseStudy.screenshots?.[0]?.src ??
-      `https://opengraph.githubassets.com/1/${site.github.username}/${repo.name}`,
+    image: null,
     tags: inferTags(repo.name, repo.language, caseStudy),
     year,
     link: caseStudy.liveUrl || repo.homepage || null,
@@ -81,7 +79,7 @@ function getFallbackProjects() {
       subtitle: caseStudy.subtitle,
       description: caseStudy.tagline,
       longDescription: caseStudy.goal,
-      image: caseStudy.screenshots[0].src,
+      image: null,
       tags: caseStudy.technologies.slice(0, 4),
       year: new Date().getFullYear(),
       link: caseStudy.liveUrl,

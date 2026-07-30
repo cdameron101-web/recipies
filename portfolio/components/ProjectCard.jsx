@@ -1,8 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
+import ProjectMockup from "./ProjectMockup";
 
 export default function ProjectCard({ project, index, priority = false }) {
   const hasLive = Boolean(project.link || project.caseStudy?.liveUrl);
+  const screenshot = project.caseStudy?.screenshots?.[0];
+  const variant = screenshot?.variant ?? "default";
+  const overlay = screenshot?.overlay ?? project.title;
 
   return (
     <article
@@ -15,31 +18,22 @@ export default function ProjectCard({ project, index, priority = false }) {
         tabIndex={0}
         aria-describedby={`project-desc-${project.slug}`}
       >
-        <div className="relative aspect-[16/10] overflow-hidden bg-background">
-          <Image
-            src={project.image}
-            alt=""
-            fill
-            sizes="(max-width: 768px) 85vw, 420px"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            loading={priority ? "eager" : "lazy"}
-            priority={priority}
+        <div className="relative aspect-[16/10] overflow-hidden">
+          <ProjectMockup
+            overlay={overlay}
+            caption={project.subtitle}
+            variant={variant}
+            compact
+            className="h-full w-full transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-purple-950/80 via-transparent to-turquoise-950/20" />
-          <span className="absolute left-4 top-4 rounded-full bg-background/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-turquoise-300 backdrop-blur-sm">
+          <span className="absolute left-4 top-4 z-10 rounded-full bg-background/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-turquoise-300 backdrop-blur-sm">
             {project.year}
           </span>
           {project.language && (
-            <span className="absolute right-4 top-4 rounded-full bg-purple-600/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+            <span className="absolute right-4 top-4 z-10 rounded-full bg-purple-600/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm">
               {project.language}
             </span>
           )}
-          <p
-            className="absolute bottom-4 left-4 right-4 text-lg font-extrabold text-white text-shadow-glow line-clamp-2"
-            aria-hidden="true"
-          >
-            {project.title}
-          </p>
         </div>
 
         <div className="flex flex-1 flex-col p-6">

@@ -29,19 +29,19 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1518709268805-4e9042af2177?w=1200&q=85",
         caption: "Shop inventory architecture",
         overlay: "Inventory · State",
+        variant: "lua",
       },
       {
-        src: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=1200&q=85",
         caption: "Transaction flow design",
         overlay: "Buy · Sell · Validate",
+        variant: "lua",
       },
       {
-        src: "https://images.unsplash.com/photo-1576086213369-97a270d3656f?w=1200&q=85",
         caption: "Potion catalog structure",
         overlay: "Mystic Moon",
+        variant: "lua",
       },
     ],
   },
@@ -70,19 +70,19 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=1200&q=85",
         caption: "Live weather dashboard",
         overlay: "Live Data",
+        variant: "javascript",
       },
       {
-        src: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=1200&q=85",
         caption: "Kelvin conversion layer",
         overlay: "K → °F → °C",
+        variant: "javascript",
       },
       {
-        src: "https://images.unsplash.com/photo-1527482792277-157c86d126de?w=1200&q=85",
         caption: "Error & loading states",
         overlay: "Resilient UX",
+        variant: "javascript",
       },
     ],
   },
@@ -111,14 +111,14 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=1200&q=85",
         caption: "Nested query structure",
         overlay: "SELECT · FROM · WHERE",
+        variant: "sql",
       },
       {
-        src: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=85",
         caption: "Correlated subquery flow",
         overlay: "Inner → Outer",
+        variant: "default",
       },
     ],
   },
@@ -147,14 +147,14 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85",
         caption: "Query performance analysis",
         overlay: "EXPLAIN · Profile",
+        variant: "default",
       },
       {
-        src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=85",
         caption: "Optimized execution path",
         overlay: "Index · Scan",
+        variant: "sql",
       },
     ],
   },
@@ -183,14 +183,14 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&q=85",
         caption: "Array operations dashboard",
         overlay: "ndarray · axis",
+        variant: "python",
       },
       {
-        src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&q=85",
         caption: "Broadcasting in action",
         overlay: "Vectorize",
+        variant: "python",
       },
     ],
   },
@@ -219,9 +219,9 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=1200&q=85",
         caption: "Iteration patterns",
         overlay: "for · while · zip",
+        variant: "python",
       },
     ],
   },
@@ -250,9 +250,9 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85",
         caption: "Aggregation rollup view",
         overlay: "GROUP · SUM · AVG",
+        variant: "sql",
       },
     ],
   },
@@ -281,9 +281,9 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=1200&q=85",
         caption: "Structure selection map",
         overlay: "list · dict · set",
+        variant: "python",
       },
     ],
   },
@@ -312,9 +312,9 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&q=85",
         caption: "Decision tree flow",
         overlay: "if · elif · else",
+        variant: "python",
       },
     ],
   },
@@ -343,9 +343,9 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=1200&q=85",
         caption: "Core syntax foundation",
         overlay: "Types · Ops",
+        variant: "python",
       },
     ],
   },
@@ -374,14 +374,14 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=1200&q=85",
         caption: "Relational schema view",
         overlay: "Tables · Keys",
+        variant: "sql",
       },
       {
-        src: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1200&q=85",
         caption: "CRUD operations flow",
         overlay: "SELECT · JOIN",
+        variant: "sql",
       },
     ],
   },
@@ -410,9 +410,9 @@ export const caseStudies = {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=1200&q=85",
         caption: "First Python programs",
         overlay: "def · import",
+        variant: "python",
       },
     ],
   },
@@ -444,7 +444,6 @@ export function getDefaultCaseStudy(slug, repoName, description, language) {
     liveUrl: null,
     screenshots: [
       {
-        src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=85",
         caption: "Project overview",
         overlay: title.split(" ")[0] ?? "Code",
       },
