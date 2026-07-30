@@ -1,0 +1,32 @@
+export const site = {
+  name: "Christopher Dameron",
+  shortName: "Christopher Dameron",
+  initials: "CD",
+  title: "AI Developer · Database Engineer · Full-Stack Developer",
+  tagline: "Quiet code. Loud results.",
+  email: "cdameron101@gmail.com",
+  phone: "931-217-9424",
+  phoneHref: "tel:+19312179424",
+  github: {
+    username: "cdameron101",
+    url: "https://github.com/cdameron101",
+  },
+  roles: ["AI Developer", "Database Engineer", "Full-Stack Developer"],
+  bio: [
+    "I'm Christopher Dameron — AI developer, database engineer, and full-stack developer. I show up professional, keep the humor dry, and let the work do most of the talking.",
+    "Quiet by nature, precise by habit. I don't say much in meetings, but my queries run fast, my pipelines stay clean, and my commit messages somehow still make people laugh.",
+    "If you need someone who builds solid systems without the fluff — I'm your guy.",
+  ],
+  skills: [
+    "AI & Machine Learning",
+    "SQL & Database Engineering",
+    "Python",
+    "JavaScript / TypeScript",
+    "Full-Stack Development",
+    "Node.js & APIs",
+    "Data Pipelines",
+    "PostgreSQL / MySQL",
+    "NumPy & Data Analysis",
+    "Git & GitHub",
+  ],
+};
