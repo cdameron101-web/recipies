@@ -26,6 +26,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```
 ├── portfolio/          ← Developer portfolio (Next.js) — start here
+├── projects/           ← One folder per portfolio project (README + clone target)
 ├── client/             ← Recipes PWA front-end (separate app)
 ├── server/             ← Recipes API proxy (separate app)
 ├── RECIPES.md          ← Recipes PWA documentation
